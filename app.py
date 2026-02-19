@@ -133,6 +133,12 @@ def fetch_msft_data(period="2y"):
 
 def add_indicators(df):
     """Ajoute les indicateurs techniques."""
+    if df is None or df.empty:
+        return df
+    # Avoid TA errors on tiny/empty downloads
+    if len(df) < 20:
+        return df.iloc[0:0].copy()
+
     df = df.copy()
     df['MA_7']   = df['Close'].rolling(7).mean()
     df['MA_21']  = df['Close'].rolling(21).mean()
