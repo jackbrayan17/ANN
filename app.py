@@ -378,9 +378,14 @@ def main():
                     name=f'{mname} CI (±5%)', showlegend=True
                 ))
 
-        fig.add_vline(x=str(last_date), line_dash="dash",
-                      line_color="gray", opacity=0.6,
-                      annotation_text="Aujourd'hui")
+        fig.add_vline(x=last_date, line_dash="dash",
+                      line_color="gray", opacity=0.6)
+        fig.add_annotation(
+            x=last_date, y=1, xref="x", yref="paper",
+            text="Aujourd'hui", showarrow=False,
+            xanchor="left", yanchor="top",
+            font=dict(color="gray")
+        )
 
         fig.update_layout(
             title=f"MSFT — Prédiction sur {n_forecast} jours",
