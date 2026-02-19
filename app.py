@@ -214,6 +214,10 @@ def main():
         st.info("Exécute d'abord les notebooks 1 → 4 pour entraîner et exporter les modèles.")
         st.stop()
 
+    meta = meta or {}
+    if not meta:
+        st.warning("Aucun fichier meta.pkl détecté. Valeurs par défaut pour features et seq_len.")
+
     FEATURES = meta.get('features', [
         'Open','High','Low','Close','Volume',
         'MA_7','MA_21','MA_50','EMA_12','EMA_26',
