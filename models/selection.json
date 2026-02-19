@@ -1,0 +1,21 @@
+{
+  "best_model": "LSTM",
+  "score_lstm": 0.3141681726434226,
+  "score_bilstm": 0.3095356615073501,
+  "metrics_lstm": {
+    "Model": "LSTM",
+    "MAE ($)": 62.9288,
+    "RMSE ($)": 67.6251,
+    "MAPE (%)": 15.1867,
+    "R\u00b2": -3.8571,
+    "Dir. Acc (%)": 51.13
+  },
+  "metrics_bilstm": {
+    "Model": "BiLSTM",
+    "MAE ($)": 65.0643,
+    "RMSE ($)": 68.8938,
+    "MAPE (%)": 15.7635,
+    "R\u00b2": -4.041,
+    "Dir. Acc (%)": 54.37
+  }
+}
